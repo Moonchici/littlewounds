@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Some little words for You </title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        background: #f5f0e8;
+        color: #66584c;
+        font-family: "DM Sans", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .container {
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 25px;
+      }
+
+      .subtitle {
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #a99a89;
+        margin-bottom: 18px;
+      }
+
+      h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(38px, 7vw, 58px);
+        font-weight: 400;
+        font-style: italic;
+        margin-bottom: 12px;
+      }
+
+      .description {
+        font-size: 12px;
+        color: #a99a89;
+        letter-spacing: 1px;
+        margin-bottom: 65px;
+      }
+
+      /* ENVELOPE */
+
+      .envelope-wrapper {
+        position: relative;
+        width: min(440px, calc(100vw - 48px));
+        height: min(280px, calc((100vw - 48px) * 0.64));
+        cursor: pointer;
+        perspective: 1400px;
+        transition: transform 0.4s ease;
+        transform-style: preserve-3d;
+      }
+
+      .envelope-wrapper:hover {
+        transform: translateY(-5px);
+      }
+
+      .envelope {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: #d8c7b2;
+        border-radius: 4px;
+        box-shadow: 0 15px 35px rgba(100, 75, 50, 0.15);
+      }
+
+      .envelope::before {
+        content: "";
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        background: #e1d2bf;
+        clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+      }
+
+      .envelope::after {
+        content: "";
+        position: absolute;
+        z-index: 3;
+        inset: 0;
+        background: #cdbba5;
+        clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      }
+
+      /* ENVELOPE FLAP */
+
+      .flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 5;
+        width: 100%;
+        height: 60%;
+        background: #bda88f;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transform-origin: top;
+        transition:
+          opacity 0.35s ease,
+          transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        backface-visibility: hidden;
+        will-change: transform;
+      }
+
+      /* LETTER */
+
+      .letter {
+        position: absolute;
+        z-index: 2;
+        width: calc(100% - 56px);
+        height: 190px;
+        left: 28px;
+        bottom: 18px;
+        padding: 28px 34px;
+        border-radius: 1px 3px 2px 4px;
+        background-color: #f7f0e2;
+        background-image:
+          radial-gradient(ellipse at 12% 16%, rgba(142, 106, 65, 0.13), transparent 26%),
+          radial-gradient(ellipse at 88% 78%, rgba(142, 106, 65, 0.11), transparent 30%),
+          radial-gradient(ellipse at 64% 30%, rgba(255, 255, 255, 0.48), transparent 38%),
+          linear-gradient(135deg, #fffdf8, #f1e6d3);
+        box-shadow:
+          0 3px 8px rgba(76, 57, 39, 0.12),
+          inset 0 0 30px rgba(164, 135, 97, 0.07);
+        transition:
+          width 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+          height 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+          left 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+          bottom 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+          padding 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.55s ease-out,
+          transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 1.2s ease;
+        transform: translateY(70px) rotateX(18deg) scale(0.92);
+        transform-origin: center bottom;
+        opacity: 0;
+        overflow: hidden;
+        will-change: transform, opacity;
+      }
+
+      .letter::before {
+        content: "";
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        background:
+          conic-gradient(
+            from 22deg at 13% 18%,
+            transparent 0 20deg,
+            rgba(101, 77, 51, 0.22) 21deg,
+            rgba(255, 255, 255, 0.48) 23deg,
+            transparent 26deg 65deg,
+            rgba(101, 77, 51, 0.14) 67deg,
+            rgba(255, 255, 255, 0.34) 70deg,
+            transparent 74deg 145deg,
+            rgba(101, 77, 51, 0.16) 147deg,
+            rgba(255, 255, 255, 0.4) 150deg,
+            transparent 154deg
+          ),
+          conic-gradient(
+            from 114deg at 54% 26%,
+            transparent 0 30deg,
+            rgba(101, 77, 51, 0.17) 32deg,
+            rgba(255, 255, 255, 0.42) 35deg,
+            transparent 39deg 112deg,
+            rgba(101, 77, 51, 0.14) 114deg,
+            rgba(255, 255, 255, 0.36) 117deg,
+            transparent 121deg 230deg,
+            rgba(101, 77, 51, 0.12) 232deg,
+            rgba(255, 255, 255, 0.32) 235deg,
+            transparent 239deg
+          ),
+          conic-gradient(
+            from 205deg at 87% 22%,
+            transparent 0 45deg,
+            rgba(101, 77, 51, 0.17) 47deg,
+            rgba(255, 255, 255, 0.42) 50deg,
+            transparent 54deg 150deg,
+            rgba(101, 77, 51, 0.14) 152deg,
+            rgba(255, 255, 255, 0.34) 155deg,
+            transparent 159deg 280deg
+          ),
+          conic-gradient(
+            from 74deg at 28% 78%,
+            transparent 0 25deg,
+            rgba(101, 77, 51, 0.16) 27deg,
+            rgba(255, 255, 255, 0.4) 30deg,
+            transparent 34deg 118deg,
+            rgba(101, 77, 51, 0.13) 120deg,
+            rgba(255, 255, 255, 0.36) 123deg,
+            transparent 127deg 235deg,
+            rgba(101, 77, 51, 0.14) 237deg,
+            rgba(255, 255, 255, 0.38) 240deg,
+            transparent 244deg
+          ),
+          conic-gradient(
+            from 188deg at 78% 78%,
+            transparent 0 36deg,
+            rgba(101, 77, 51, 0.18) 38deg,
+            rgba(255, 255, 255, 0.44) 41deg,
+            transparent 45deg 132deg,
+            rgba(101, 77, 51, 0.14) 134deg,
+            rgba(255, 255, 255, 0.35) 137deg,
+            transparent 141deg 260deg
+          ),
+          radial-gradient(ellipse at 18% 27%, rgba(123, 96, 65, 0.15), transparent 22%),
+          radial-gradient(ellipse at 74% 58%, rgba(123, 96, 65, 0.13), transparent 25%),
+          radial-gradient(ellipse at 42% 88%, rgba(123, 96, 65, 0.12), transparent 23%);
+        background-position: center;
+        background-repeat: no-repeat;
+        mix-blend-mode: soft-light;
+        opacity: 0.9;
+        pointer-events: none;
+      }
+
+      .letter h2 {
+        position: relative;
+        z-index: 1;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 34px;
+        font-style: italic;
+        font-weight: 500;
+        margin-bottom: 18px;
+        color: #66584c;
+        transition: filter 0.6s ease;
+      }
+
+      .letter p {
+        position: relative;
+        z-index: 1;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 17px;
+        line-height: 1.75;
+        text-align: justify;
+        color: #8b7c6c;
+        transition: filter 0.6s ease;
+      }
+
+      .letter-signoff {
+        display: block;
+        margin-top: 12px;
+        text-align: right;
+      }
+
+      .letter:not(.revealed) > h2,
+      .letter:not(.revealed) > p {
+        filter: blur(7px);
+        user-select: none;
+      }
+
+      .spoiler-overlay {
+        position: absolute;
+        z-index: 3;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        padding: 28px;
+        background: rgba(248, 242, 231, 0.9);
+        text-align: center;
+        opacity: 1;
+        visibility: visible;
+        transition:
+          opacity 0.5s ease,
+          visibility 0s;
+      }
+
+      .spoiler-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 30px;
+        font-style: italic;
+        color: #66584c;
+      }
+
+      .reveal-button {
+        border: 1px solid #c9b8a2;
+        border-radius: 24px;
+        padding: 11px 22px;
+        background: #a77769;
+        color: #fffaf3;
+        font-family: "DM Sans", sans-serif;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+          background 0.25s ease,
+          transform 0.25s ease;
+      }
+
+      .reveal-button:hover {
+        background: #91675b;
+        transform: translateY(-2px);
+      }
+
+      .letter.revealed .spoiler-overlay {
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.5s ease,
+          visibility 0s 0.5s;
+      }
+
+      .seal {
+        position: absolute;
+        z-index: 6;
+        top: 75px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 38px;
+        height: 38px;
+        background: #a77769;
+        color: #f9eee5;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 21px;
+        transition: 0.4s;
+      }
+
+      /* OPEN ANIMATION */
+
+      .envelope-wrapper.open .flap {
+        opacity: 0;
+        visibility: hidden;
+        z-index: 1;
+        transition: none;
+      }
+
+      .envelope-wrapper.closing .flap {
+        opacity: 0;
+        visibility: hidden;
+        z-index: 1;
+        transition: none;
+      }
+
+      .envelope-wrapper.open .seal {
+        opacity: 0;
+        transform: translateX(-50%) scale(0.5);
+      }
+
+      .envelope-wrapper.closing .letter {
+        transition-delay: 0s, 0s, 0s, 0s, 0s, 0.65s, 0s, 0s;
+      }
+
+      .envelope-wrapper.closing .seal {
+        opacity: 0;
+        transform: translateX(-50%) scale(0.5);
+        transition: none;
+      }
+
+      .envelope-wrapper.open .letter {
+        opacity: 1;
+        width: min(650px, calc(100vw - 40px));
+        height: min(68vh, 660px);
+        left: 50%;
+        bottom: 0;
+        padding: 38px 48px;
+        transform: translate(-50%, -30px) rotateX(0) scale(1);
+        z-index: 4;
+        overflow-y: auto;
+        box-shadow:
+          0 24px 60px rgba(76, 57, 39, 0.28),
+          inset 0 0 30px rgba(164, 135, 97, 0.07);
+      }
+
+      /* BUTTON */
+
+      .open-text {
+        margin-top: 50px;
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: #9b8875;
+        text-transform: uppercase;
+      }
+
+      .audio-controls {
+        position: fixed;
+        z-index: 20;
+        right: 25px;
+        bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .volume-control {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        border: 1px solid #d9cbb9;
+        border-radius: 30px;
+        background: rgba(245, 240, 232, 0.92);
+        color: #806f5e;
+        font-size: 10px;
+        letter-spacing: 1px;
+        backdrop-filter: blur(6px);
+      }
+
+      .volume-control input {
+        width: 90px;
+        accent-color: #a77769;
+        cursor: pointer;
+      }
+
+      .volume-value {
+        min-width: 30px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .music-btn {
+        border: 1px solid #d9cbb9;
+        background: transparent;
+        color: #806f5e;
+        padding: 10px 16px;
+        border-radius: 30px;
+        font-size: 10px;
+        letter-spacing: 1px;
+        cursor: pointer;
+      }
+
+      .music-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .footer {
+        position: fixed;
+        bottom: 27px;
+        left: 25px;
+        font-size: 10px;
+        color: #b3a391;
+      }
+
+      /* FALLING SNOW */
+
+      .snowflake {
+        position: fixed;
+        color: #aebfc8;
+        opacity: 0.65;
+        animation: snowfall 12s infinite linear;
+        pointer-events: none;
+      }
+
+      @keyframes snowfall {
+        from {
+          transform: translate3d(0, -10vh, 0) rotate(0deg);
+        }
+        to {
+          transform: translate3d(35px, 110vh, 0) rotate(360deg);
+        }
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 480px) {
+        .description {
+          margin-bottom: 55px;
+        }
+
+        .envelope-wrapper {
+          width: calc(100vw - 44px);
+          height: calc((100vw - 44px) * 0.64);
+        }
+
+        .envelope-wrapper:hover {
+          transform: translateY(-5px);
+        }
+
+        .letter {
+          width: calc(100% - 36px);
+          left: 18px;
+          height: 150px;
+          padding: 18px 22px;
+        }
+
+        .letter h2 {
+          font-size: 28px;
+        }
+
+        .letter p {
+          font-size: 15px;
+          line-height: 1.7;
+        }
+
+        .envelope-wrapper.open .letter {
+          width: calc(100vw - 24px);
+          height: min(72vh, 660px);
+          padding: 30px 28px;
+          transform: translate(-50%, -20px) rotateX(0) scale(1);
+        }
+
+        .footer {
+          font-size: 9px;
+        }
+
+        .audio-controls {
+          right: 12px;
+          bottom: 14px;
+          gap: 6px;
+        }
+
+        .volume-control {
+          gap: 6px;
+          padding: 8px;
+        }
+
+        .volume-control input {
+          width: 62px;
+        }
+
+        .music-btn {
+          padding: 10px 12px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .envelope-wrapper,
+        .flap,
+        .letter,
+        .seal {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="subtitle">a little something for you</div>
+
+      <h1>A Note for You</h1>
+
+      <p class="description">Some words are better written than spoken.</p>
+
+      <div class="envelope-wrapper" id="envelope">
+        <div class="letter">
+          <h2>Dear Fahmi,</h2>
+
+          <p>
+            before you read this, please take a deep breath. read it slowly, calmly, and without letting your emotions take over. for once, i don't want us to argue, defend ourselves, or try to prove who's right and who's wrong. this time, i just want to say something. something i've been holding in for a while.
+            <br /><br />
+
+            hi, Fahmi. it's still hard for me to believe that we're strangers again after everything we've shared. how did we go from being such an important part of each other's lives to becoming two people who will eventually have nothing to do with one another? i never imagined it would end this way. i used to be so proud of having you in my life. i told people about you, about us, and about how happy you made me. and honestly, i enjoyed every little moment when we were happy. i never regretted loving you, because at that time, everything felt so genuine. i'll always be grateful that, even if only for a while, i got to experience those moments with you.
+            <br /><br />
+
+            but i can't pretend that the ending didn't hurt me. you became someone who left me with wounds, insecurities, and fears i never thought i'd have to carry. sometimes, i still wonder how someone who once made me feel so loved could also make me feel this broken. i still miss certain parts of us, but i also hate what this relationship has done to me. i hate you for the pain you've caused, and i hate that someone i once loved so deeply could leave me feeling this way. yet, i hope that someday, this hatred will fade. i don't want to carry anger toward you for the rest of my life.
+            <br /><br />
+
+            thank you for the good memories, for the laughter, and for the moments when we genuinely made each other happy. i'll never say that what we had meant nothing, because it meant a lot to me. but people come and go, and sometimes, no matter how badly we want things to stay the same, we simply cannot change what is meant to happen. maybe we were only meant to be part of each other's lives for a certain chapter, not the whole story. and as painful as it is, i think i have to accept that.
+            <br /><br />
+
+            i won't be bringing you into 2027. not because everything was meaningless, but because i deserve to enter a new year without carrying the same pain. i want to find myself again, to trust without being afraid, and to feel happy without having to remember what happened between us. i hope one day, when i look back at this chapter, i'll remember it without feeling my heart ache.
+            <br /><br />
+
+            and one last thing, if you have the time, i'd really appreciate it if you could listen to this song and take your time understanding its lyrics. please read them closely, because they genuinely reflect how i've been feeling throughout all of this. remember how our very first conversations started with us exchanging songs? it's funny how we're back to music again, except this time, i'm giving you a song that speaks for the feelings i can barely put into words. i guess this is my way of letting you hear a part of me one last time.
+            <br /><br />
+
+            it's heartbreaking to think that we're back to being strangers, almost as if we never knew each other. but we did. we were once two people who meant so much to each other, and i'll never deny that. i'll keep the good memories, learn from the painful ones, and finally let go of the rest.
+            <br /><br />
+
+            goodbye, Fahmi. thank you for once being my person. i hope life treats you well. and i hope, someday, we can both look back at this without hurting anymore.
+            <br /><br />
+
+            <span class="letter-signoff">- ur past lover</span>
+          </p>
+
+          <div class="spoiler-overlay">
+            <div class="spoiler-title">A little spoiler</div>
+            <button class="reveal-button" id="revealButton" type="button">
+              Reveal the letter
+            </button>
+          </div>
+        </div>
+
+        <div class="envelope"></div>
+        <div class="flap"></div>
+
+        <div class="seal">♡</div>
+      </div>
+
+      <div class="open-text" id="instruction">Click the envelope to open</div>
+    </div>
+
+    <div class="footer">made with thought ♡</div>
+
+    <div class="audio-controls">
+      <label class="volume-control" for="volumeControl">
+        <span>VOL</span>
+        <input
+          id="volumeControl"
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          value="0.5"
+          aria-label="Background music volume"
+        />
+        <span class="volume-value" id="volumeValue">50%</span>
+      </label>
+      <button class="music-btn" id="musicBtn" disabled>♫ MUSIC OFF</button>
+    </div>
+
+    <audio id="bgMusic" loop>
+      <source src="Olivia Rodrigo - stranger (Official Lyric Video).mp3" type="audio/mpeg" />
+    </audio>
+
+    <audio id="paperSound" preload="auto">
+      <source src="Paper - Sound Effect.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      const envelope = document.getElementById("envelope");
+      const instruction = document.getElementById("instruction");
+      const music = document.getElementById("bgMusic");
+      const musicBtn = document.getElementById("musicBtn");
+      const volumeControl = document.getElementById("volumeControl");
+      const volumeValue = document.getElementById("volumeValue");
+      const paperSound = document.getElementById("paperSound");
+      const letter = document.querySelector(".letter");
+      const revealButton = document.getElementById("revealButton");
+      const animationDuration = 1250;
+
+      let opened = false;
+      let animating = false;
+      let playing = false;
+
+      music.volume = Number(volumeControl.value);
+
+      volumeControl.addEventListener("input", () => {
+        music.volume = Number(volumeControl.value);
+        volumeValue.innerText = `${Math.round(music.volume * 100)}%`;
+      });
+
+      envelope.addEventListener("click", (event) => {
+        if (animating) return;
+
+        opened = !opened;
+
+        paperSound.currentTime = 0;
+        paperSound.play().catch((error) => {
+          console.error("Could not play the paper sound effect:", error);
+        });
+
+        if (opened) {
+          envelope.classList.remove("closing");
+          envelope.classList.add("open");
+          animating = true;
+          window.setTimeout(() => {
+            animating = false;
+          }, animationDuration);
+          instruction.innerText = "A letter just for you :D";
+        } else {
+          envelope.classList.remove("open");
+          envelope.classList.add("closing");
+          animating = true;
+          window.setTimeout(() => {
+            envelope.classList.remove("closing");
+            letter.classList.remove("revealed");
+            animating = false;
+          }, animationDuration);
+          instruction.innerText = "Click the envelope to open";
+        }
+      });
+
+      revealButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        letter.classList.add("revealed");
+        musicBtn.disabled = false;
+
+        music
+          .play()
+          .then(() => {
+            playing = true;
+            musicBtn.innerText = "♫ MUSIC ON";
+          })
+          .catch(() => {
+            musicBtn.innerText = "♫ PLAY MUSIC";
+          });
+      });
+
+      musicBtn.addEventListener("click", () => {
+        if (playing) {
+          music.pause();
+          playing = false;
+          musicBtn.innerText = "♫ MUSIC OFF";
+        } else {
+          music
+            .play()
+            .then(() => {
+              playing = true;
+              musicBtn.innerText = "♫ MUSIC ON";
+            })
+            .catch(() => {
+              musicBtn.innerText = "♫ MUSIC OFF";
+            });
+        }
+      });
+
+      // Falling snow
+
+      const symbols = ["❄", "❅", "❆"];
+
+      for (let i = 0; i < 12; i++) {
+        const snowflake = document.createElement("div");
+
+        snowflake.className = "snowflake";
+        snowflake.innerText = symbols[i % symbols.length];
+
+        snowflake.style.left = Math.random() * 100 + "vw";
+        snowflake.style.top = "-10vh";
+        snowflake.style.fontSize = 12 + Math.random() * 12 + "px";
+        snowflake.style.animationDuration = 10 + Math.random() * 10 + "s";
+        snowflake.style.animationDelay = -Math.random() * 18 + "s";
+
+        document.body.appendChild(snowflake);
+      }
+    </script>
+  </body>
+</html>
